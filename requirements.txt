@@ -1,1 +1,1 @@
-# Add project dependencies here once the implementation choices are settled.
+litellm>=1.114.2,<2.0

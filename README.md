@@ -14,7 +14,7 @@ MiniOpenClaw is a small OpenClaw-style agent project built from the ground up. T
 
 ## Current status
 
-The project has a basic Python entry point in `main.py` and an initial package layout for the agent loop, sessions, and tools. These modules are placeholders; the AI model connection, tool behavior, and session storage will be designed next.
+The project has a command-line chat entry point in `main.py`. It uses LiteLLM with OpenRouter, stores local conversation history, and provides workspace-scoped file tools. Shell commands require confirmation in the terminal.
 
 ## Project structure
 
@@ -47,7 +47,21 @@ MiniOpenClaw/
 python3 main.py
 ```
 
-The current starter only prints a welcome message. The new modules are empty scaffolding, and no third-party packages are required yet.
+Install the dependency and configure an OpenRouter key before running:
+
+```bash
+python3 -m pip install -r requirements.txt
+export OPENROUTER_API_KEY="your-key"
+python3 main.py
+```
+
+You can also pass a single request directly:
+
+```bash
+python3 main.py "Summarize the files in my workspace"
+```
+
+Set `MINIOPENCLAW_MODEL` to change the LiteLLM model string, or `MINIOPENCLAW_WORKSPACE` to change the directory available to file tools. Conversation history is stored under `~/.miniopenclaw/sessions/`.
 
 ## Roadmap
 
