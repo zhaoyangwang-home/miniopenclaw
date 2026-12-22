@@ -14,16 +14,24 @@ MiniOpenClaw is a small OpenClaw-style agent project built from the ground up. T
 
 ## Current status
 
-The project currently has a basic Python entry point in `main.py`. It does not yet include an AI model connection, tools, persistent memory, or a chat interface.
+The project has a basic Python entry point in `main.py` and an initial package layout for the agent loop, sessions, and tools. These modules are placeholders; the AI model connection, tool behavior, and session storage will be designed next.
 
 ## Project structure
 
 ```text
 MiniOpenClaw/
-├── main.py          # Application entry point
-├── README.md        # Project documentation
-├── .gitignore       # Files excluded from Git
-└── .venv/           # Local Python environment (not committed)
+├── agent/
+│   └── loop.py          # Agent loop
+├── session/
+│   └── manager.py       # Session management
+├── tools/
+│   ├── base.py          # Shared tool interface
+│   ├── exec.py          # Command execution tool
+│   ├── filesystem.py    # Filesystem tool
+│   └── main.py          # Tool registration and dispatch
+├── main.py              # Application entry point
+├── requirements.txt     # Python dependencies
+└── README.md
 ```
 
 ## Getting started
@@ -39,7 +47,7 @@ MiniOpenClaw/
 python3 main.py
 ```
 
-The current starter only prints a welcome message. No third-party packages are required yet.
+The current starter only prints a welcome message. The new modules are empty scaffolding, and no third-party packages are required yet.
 
 ## Roadmap
 
