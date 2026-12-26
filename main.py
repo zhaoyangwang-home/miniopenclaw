@@ -41,6 +41,8 @@ async def main() -> None:
         return
 
     print("MiniOpenClaw is ready. Type /exit to quit.")
+    print(f"Workspace: {memory.workspace}")
+    print(f"Model: {MODEL}")
     while True:
         try:
             user_message = input("\nYou: ").strip()
