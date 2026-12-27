@@ -210,6 +210,19 @@ Run the local test suite:
 python3 -m unittest discover -s tests -v
 ```
 
+## Publishing Your Changes
+
+From the project directory, check your changes, stage the files you want to publish, commit them, and push the commit to GitHub:
+
+```bash
+git status
+git add README.md
+git commit -m "docs: update README"
+git push
+```
+
+Replace `README.md` and the commit message with the file and summary for your change. `git push` only uploads commits; it does not stage or commit uncommitted edits.
+
 ## Reference
 
 This project is inspired by [Rebuilding OpenClaw from Scratch](https://github.com/jcdeichmann/rebuilding-openclaw-tutorial). It is an independent learning implementation built around the same core concepts.
