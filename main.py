@@ -40,7 +40,7 @@ async def main() -> None:
         print(await handle_message(" ".join(sys.argv[1:]), session, history, memory))
         return
 
-    print("MiniOpenClaw is ready. Type /exit to quit.")
+    print("MiniOpenClaw is ready. Type /help for commands or /exit to quit.")
     print(f"Workspace: {memory.workspace}")
     print(f"Model: {MODEL}")
     while True:
@@ -51,6 +51,9 @@ async def main() -> None:
             return
         if user_message.lower() in {"/exit", "/quit"}:
             return
+        if user_message.lower() == "/help":
+            print("Commands: /help, /exit, /quit")
+            continue
         if not user_message:
             continue
         try:
